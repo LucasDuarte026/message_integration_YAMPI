@@ -90,7 +90,7 @@ O orquestrador [`src/daemon.py`](../src/daemon.py) executa em regime de *Heartbe
 * **Timezone:** `America/Sao_Paulo`
 * **Margem de Tolerância (Grace Period):** 2 Minutos
 * **Tempo Limite de Execução (Max Runtime):** 5 Minutos
-* **Threshold de Alerta:** 1 falha consecutiva dispara alerta imediato de inatividade.
+* **Threshold de Alerta:** 12 falhas consecutivas (1 hora sem check-in positivo em ciclos de 5 minutos) disparam alerta de inatividade.
 
 ---
 

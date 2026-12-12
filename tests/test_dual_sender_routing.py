@@ -196,7 +196,7 @@ def test_matriz_completa_9_templates_roteamento_dual(
     msg = email_lib.message_from_string(raw_msg)
     assert msg["To"] == email_esperado
     assert remetente_esperado in msg["From"]
-    assert EMAIL_COMERCIAL in msg["Reply-To"]
+    assert "suporteeleveme@gmail.com" in msg["Reply-To"]
     assert msg["Message-ID"] is not None
     assert msg["Date"] is not None
 

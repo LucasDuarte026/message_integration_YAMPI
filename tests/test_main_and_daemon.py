@@ -418,6 +418,7 @@ def test_daemon_main_registra_metricas_ok_e_error_com_flush_telemetry():
             daemon_mod.main()
 
     assert mock_run_all.call_count == 2
+    assert mock_monitor.call_args.kwargs["monitor_config"]["failure_issue_threshold"] == 12
     assert mock_record_metrics.call_count == 2
     assert mock_record_metrics.call_args_list[0].kwargs == {
         "status": "ok",

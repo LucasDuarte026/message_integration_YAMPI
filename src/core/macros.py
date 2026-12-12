@@ -98,7 +98,7 @@ MACRO_SMTP_TIMEOUT_SEG = 15               # Timeout de conexão e socket SMTP (s
 MACRO_DEFAULT_FALLBACK_FROM_EMAIL = "recuperacao@sualoja.com" # Remetente padrão caso omitido no .env
 MACRO_EMAIL_MASK_VISIBLE_PREFIX_CHARS = 5 # Caracteres visíveis no início do e-mail ao logar
 MACRO_EMAIL_FROM_NAME = "Eleveme"         # Nome amigável exibido no cabeçalho From
-MACRO_EMAIL_REPLY_TO = '"Atendimento Eleveme" <comercial@elevemeloja.com.br>' # Endereço de resposta do cliente
+MACRO_EMAIL_REPLY_TO = '"Atendimento Eleveme" <suporteeleveme@gmail.com>' # Endereço de resposta do cliente
 MACRO_EMAIL_MESSAGE_ID_DOMAIN = "elevemeloja.com.br" # Domínio usado na geração do cabeçalho Message-ID (RFC 5322)
 MACRO_EMAIL_UNSUBSCRIBE_URL = "https://elevemeloja.com.br/unsubscribe" # URL base para List-Unsubscribe (RFC 8058)
 MACRO_EMAIL_UNSUBSCRIBE_MAILTO = "mailto:comercial@elevemeloja.com.br?subject=Descadastrar" # Fallback mailto para List-Unsubscribe

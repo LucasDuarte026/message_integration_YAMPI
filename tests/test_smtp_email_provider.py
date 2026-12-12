@@ -152,7 +152,7 @@ def test_send_email_message_rfc5322_headers_and_mime_order(mock_smtp_ssl, mock_s
     assert "Eleveme" in parsed["From"]
     assert "contato@elevemeloja.com.br" in parsed["From"]
     assert parsed["Reply-To"] is not None
-    assert "comercial@elevemeloja.com.br" in parsed["Reply-To"]
+    assert "suporteeleveme@gmail.com" in parsed["Reply-To"]
     # Transacional puro não deve injetar List-Unsubscribe
     assert parsed["List-Unsubscribe"] is None
     assert parsed["List-Unsubscribe-Post"] is None

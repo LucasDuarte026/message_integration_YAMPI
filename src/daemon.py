@@ -51,7 +51,7 @@ def main():
                     "timezone": "America/Sao_Paulo",
                     "checkin_margin": 2,
                     "max_runtime": 5,
-                    "failure_issue_threshold": 1,
+                    "failure_issue_threshold": 12,
                     "recovery_threshold": 1,
                 }
                 with sentry_sdk.crons.monitor(

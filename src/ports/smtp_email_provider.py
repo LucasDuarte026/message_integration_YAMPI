@@ -302,7 +302,7 @@ class SMTPEmailProvider(MessageProviderProtocol):
                     logger.warning(f"Imagem local não encontrada para anexar: {filepath}")
                     continue
                 
-                cid = f"img_{uuid.uuid4().hex[:8]}"
+                cid = f"img_{uuid.uuid4().hex[:8]}@{self.message_id_domain}"
                 html_processed = html_processed.replace(f'"{full_url}"', f'"cid:{cid}"').replace(f"'{full_url}'", f"'cid:{cid}'")
                 images_to_attach.append((cid, filepath))
 
@@ -332,6 +332,7 @@ class SMTPEmailProvider(MessageProviderProtocol):
                             maintype='image',
                             subtype=subtype,
                             cid=f'<{cid}>',
+                            filename=os.path.basename(filepath),
                             disposition='inline',
                         )
                     except Exception as e:
