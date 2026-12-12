@@ -30,3 +30,5 @@ src/templates/emails/html_compiled/mock_*.html
 email_assets/
 scripts/trufflehog_audit/
 research/
+
+scripts/send_mock_emails.py

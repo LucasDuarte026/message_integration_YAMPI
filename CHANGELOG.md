@@ -5,6 +5,25 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [7.2.0] - 2026-12-12 (Observabilidade Sentry Crons, Hardening MIME/Suporte & Sanitização de Env - STABLE)
+
+### 📌 Status da Release: **ESTÁVEL (STABLE)**
+
+### Alterado (Observabilidade, E-mail & Templates)
+- **Resiliência de Alertas no Sentry Crons ([`src/daemon.py`](./src/daemon.py) e [`docs/sentry_dashboard_guide.md`](./docs/sentry_dashboard_guide.md)):**
+  - Aumentado `failure_issue_threshold` de `1` para `12` falhas consecutivas (equivalente a 1 hora sem check-in positivo em ciclos de 5 minutos), eliminando falsos positivos de inatividade.
+- **Hardening de Anexos Inline MIME ([`src/ports/smtp_email_provider.py`](./src/ports/smtp_email_provider.py)):**
+  - Qualificado `cid` de imagens inline com `@{self.message_id_domain}` e adicionado `filename=os.path.basename(filepath)` para maior compatibilidade entre clientes de e-mail.
+- **Atualização do Endereço de Suporte & Reply-To ([`src/core/macros.py`](./src/core/macros.py), [`src/templates/emails/config/brand_data.yml`](./src/templates/emails/config/brand_data.yml), MJML e HTMLs compilados):**
+  - Atualizado `MACRO_EMAIL_REPLY_TO`, `brand.support.email` e rodapés dos templates de e-mail para `suporteeleveme@gmail.com`.
+
+### Segurança & Higiene de Testes
+- **Remoção de E-mails Pessoais Hardcoded ([`src/core/config.py`](./src/core/config.py), [`.env.example`](./.env.example), [`tests/test_send_mock_emails.py`](./tests/test_send_mock_emails.py) e [`.gitignore`](./.gitignore)):**
+  - Removido fallback pessoal hardcoded de `TEST_EMAIL_RECIPIENT` em `src/core/config.py` (padrão vazio `""` quando omitido no ambiente).
+  - Documentadas `TEST_EMAIL_RECIPIENT` e `MOCK_EMAIL_RECIPIENT` em `.env.example`, adicionada suíte de testes unitários em `tests/test_send_mock_emails.py` com endereços fictícios e mantido `scripts/send_mock_emails.py` no `.gitignore`.
+- **Gate DevSecOps Resiliente ([`scripts/security_audit.sh`](./scripts/security_audit.sh) e [`tests/test_security_audit_cli.py`](./tests/test_security_audit_cli.py)):**
+  - Ajustada a etapa SkillSpector para ignorar graciosamente quando `.agents/skills/version_control` não estiver presente no repositório versionado.
+
 ## [7.1.2] - 2026-11-25 (Carrossel Visual Full-Width v0, Benchmarks Auditados 2025–2026, Precisão de Polling & Evidências Sentry APM - STABLE)
 
 ### 📌 Status da Release: **ESTÁVEL (STABLE)**

@@ -1,4 +1,4 @@
-"""Testes de integração da infraestrutura DevSecOps e do gate na skill version_control."""
+"""Testes de integração da infraestrutura DevSecOps."""
 
 import os
 import shutil
@@ -45,24 +45,3 @@ def test_makefile_possui_targets_de_seguranca() -> None:
         target for target in TARGETS_MAKEFILE if f"{target}:" not in conteudo_makefile
     ]
     assert not faltantes, f"Targets ausentes no Makefile: {', '.join(faltantes)}"
-
-
-def test_skill_version_control_integra_gate_devsecops() -> None:
-    """Garante que SKILL.md e full_spec.md exigem make security-audit e citam as 4 ferramentas."""
-    arquivos_skill = [
-        RAIZ_PROJETO / ".agents" / "skills" / "version_control" / "SKILL.md",
-        RAIZ_PROJETO
-        / ".agents"
-        / "skills"
-        / "version_control"
-        / "references"
-        / "full_spec.md",
-    ]
-    nomes_esperados = ("make security-audit", "Trivy", "TruffleHog", "Semgrep", "SkillSpector")
-
-    for caminho in arquivos_skill:
-        conteudo = caminho.read_text(encoding="utf-8")
-        faltantes = [item for item in nomes_esperados if item not in conteudo]
-        assert not faltantes, (
-            f"Referências obrigatórias ausentes em {caminho.name}: {', '.join(faltantes)}"
-        )

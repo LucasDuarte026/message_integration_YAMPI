@@ -121,6 +121,10 @@ executar_infra() {
 
 executar_skills() {
     imprimir_cabecalho "4/4 [SkillSpector] Auditoria de Segurança das Skills de Agentes"
+    if [ ! -d ".agents/skills/version_control" ]; then
+        echo "[INFO] .agents/skills/version_control não encontrado (.agents não versionado); etapa ignorada."
+        return 0
+    fi
     verificar_binario "skillspector" || return 1
 
     echo "-> Auditando a skill version_control com baseline verificado (--no-llm)..."
